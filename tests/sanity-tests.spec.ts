@@ -16,22 +16,18 @@ test('BRC Footer Test', async ({ page }) => {
   //Home Page
   await page.goto(homePage.path);
   await footer.validateOfficeAddresses();
-  //await page.waitForTimeout(5000);
+
   //Services Page
   await page.goto(servicesPage.path);
   await footer.validateOfficeAddresses();
-  //await page.waitForTimeout(5000);
   
   //Vision Page
   await page.goto(visionPage.path);
-  //await page.waitForTimeout(5000);
   await footer.validateOfficeAddresses();
 
   //Blogs Page
   await page.goto(blogsPage.path);
-  //await page.waitForTimeout(5000);
   await footer.validateOfficeAddresses();
-
 });
 
 test('BRC Chatbot Test', async ({ page }) => {
@@ -43,11 +39,8 @@ test('BRC Chatbot Test', async ({ page }) => {
   
   await expect(chatBotComponent.chatbotIcon).toBeVisible({ timeout: 5000 });
   await chatBotComponent.clickChatbotIcon();
-  //await page.waitForTimeout(5000);
   await chatBotComponent.enterMessage('Hello');
-  //await page.waitForTimeout(5000);
   await chatBotComponent.submitMessage();
-  //await page.waitForTimeout(5000);
   await chatBotComponent.verifyLastResponse(CHATBOT_DEFAULT_RESPONSE);
 });
 
